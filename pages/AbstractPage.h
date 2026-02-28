@@ -1,0 +1,13 @@
+//
+// Created by Sameer on 28/02/2026.
+//
+
+#ifndef OOPASSIGNMENT01_ABSTRACTPAGE_H
+#define OOPASSIGNMENT01_ABSTRACTPAGE_H
+
+
+class AbstractPage {
+};
+
+
+#endif //OOPASSIGNMENT01_ABSTRACTPAGE_H

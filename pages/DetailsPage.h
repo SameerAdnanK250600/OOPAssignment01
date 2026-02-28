@@ -1,0 +1,13 @@
+//
+// Created by Sameer on 28/02/2026.
+//
+
+#ifndef OOPASSIGNMENT01_DETAILSPAGE_H
+#define OOPASSIGNMENT01_DETAILSPAGE_H
+
+
+class DetailsPage {
+};
+
+
+#endif //OOPASSIGNMENT01_DETAILSPAGE_H
