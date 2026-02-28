@@ -5,8 +5,21 @@
 #ifndef OOPASSIGNMENT01_ABSTRACTPAGE_H
 #define OOPASSIGNMENT01_ABSTRACTPAGE_H
 
+#include <iostream>
+using namespace std;
 
 class AbstractPage {
+    string pageName;
+    bool signedIn;
+
+public:
+    virtual ~AbstractPage() = default;
+
+    AbstractPage(string pageName) : pageName(pageName) {}
+    string getPageName();
+    virtual void display();
+    virtual bool isSignedIn();
+    virtual void setSignedIn(bool val);
 };
 
 

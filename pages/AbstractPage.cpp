@@ -3,3 +3,19 @@
 //
 
 #include "AbstractPage.h"
+
+string AbstractPage::getPageName() {
+    return pageName;
+}
+
+void AbstractPage::display() {
+    return;
+}
+
+bool AbstractPage::isSignedIn() {
+    return signedIn;
+}
+
+void AbstractPage::setSignedIn(bool val) {
+    signedIn = val;
+}
