@@ -13,7 +13,7 @@ void HomePage::display() {
     cout << endl;
 
     cout << "Type 'Sign in' to Sign in" << endl;
-    cout << "or type 'Search' to search for a Listing!";
+    cout << "or type 'Search' to search for a Listing!" << endl;
 
     if (isSignedIn()) {
         //TODO: CHECK USER TYPE

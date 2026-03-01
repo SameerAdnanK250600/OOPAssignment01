@@ -3,3 +3,11 @@
 //
 
 #include "AbstractUser.h"
+
+string AbstractUser::getUserName() {
+    return username;
+}
+
+string AbstractUser::getPassword() {
+    return password;
+}
