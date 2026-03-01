@@ -15,7 +15,9 @@ class AbstractPage {
 public:
     virtual ~AbstractPage() = default;
 
-    AbstractPage(string pageName) : pageName(pageName) {}
+    AbstractPage(string pageName) : pageName(pageName) {
+        signedIn = false;
+    }
     string getPageName();
     virtual void display();
     virtual bool isSignedIn();

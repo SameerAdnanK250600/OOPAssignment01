@@ -9,13 +9,12 @@ string AbstractPage::getPageName() {
 }
 
 void AbstractPage::display() {
-    return;
 }
 
 bool AbstractPage::isSignedIn() {
     return signedIn;
 }
 
-void AbstractPage::setSignedIn(bool val) {
+void AbstractPage::setSignedIn(const bool val) {
     signedIn = val;
 }
