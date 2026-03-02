@@ -22,6 +22,10 @@ public:
     void display() override;
 
     void removeListing(int index);
+
+    Listing getListing(int index) const;
+
+    int getListingsCount() const;
 private:
     void resize();
 };

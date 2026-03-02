@@ -34,6 +34,16 @@ void ListingsPage::removeListing(int index) {
     cout << "Listing removed." << endl;
 }
 
+Listing ListingsPage::getListing(int index) const {
+    if (index < 0 || index >= listingsCount) {
+        cout << "Invalid index." << endl;
+        return Listing();
+    }
+    return listings[index];
+}
+
+int ListingsPage::getListingsCount() const { return listingsCount; }
+
 void ListingsPage::resize() {
     size*=2;
 
