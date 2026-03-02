@@ -17,6 +17,7 @@ private:
     double price;
     string desc;
 public:
+    Listing();
     Listing(Type type, double price) : type(type), price(price) {
     }
     Type getType() const;

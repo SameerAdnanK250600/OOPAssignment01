@@ -3,3 +3,34 @@
 //
 
 #include "ListingsPage.h"
+
+void ListingsPage::addListing(const Listing& listing) {
+    if (listingsCount >= size) {
+        resize();
+    }
+    listings[listingsCount++] = listing;
+}
+
+void ListingsPage::display() {
+    cout << "--- Listings ---" << endl;
+    for (int i = 0; i < listingsCount; i++) {
+        cout << "Listing Type ";
+        listings[i].getType() == Listing::Type::Vehicle ? cout << "Vehicle" : cout << "Part";
+        cout << endl;
+        cout << "Listing Name: " << listings[i].getName() << endl;
+        cout << "Listing Price: " << listings[i].getPrice() << endl;
+    }
+}
+
+void ListingsPage::resize() {
+    size*=2;
+
+    Listing* newListings = new Listing[size];
+
+    for (int i = 0; i < listingsCount; i++) {
+        newListings[i] = listings[i];
+    }
+
+    delete[] listings;
+    listings = newListings;
+}
