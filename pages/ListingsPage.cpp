@@ -22,6 +22,18 @@ void ListingsPage::display() {
     }
 }
 
+void ListingsPage::removeListing(int index) {
+    if (index < 0 || index >= listingsCount) {
+        cout << "Invalid listing index." << endl;
+        return;
+    }
+    for (int i = index; i < listingsCount - 1; i++) {
+        listings[i] = listings[i + 1];
+    }
+    listingsCount--;
+    cout << "Listing removed." << endl;
+}
+
 void ListingsPage::resize() {
     size*=2;
 

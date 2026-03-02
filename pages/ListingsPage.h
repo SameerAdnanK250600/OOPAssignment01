@@ -20,6 +20,8 @@ public:
     }
     void addListing(const Listing& listing);
     void display() override;
+
+    void removeListing(int index);
 private:
     void resize();
 };
