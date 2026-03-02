@@ -18,10 +18,10 @@ public:
     explicit AbstractPage(const string& pageName)
         : pageName(pageName), signedIn(false) {}
 
-    string getPageName() const { return pageName; }
+    string getPageName() const;
     virtual void display() = 0;
-    virtual bool isSignedIn() const { return signedIn; }
-    virtual void setSignedIn(bool val)  { signedIn = val; }
+    virtual bool isSignedIn() const;
+    virtual void setSignedIn(bool val);
 };
 
 #endif //OOPASSIGNMENT01_ABSTRACTPAGE_H

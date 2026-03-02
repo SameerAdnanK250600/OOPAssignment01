@@ -4,17 +4,11 @@
 
 #include "AbstractPage.h"
 
-string AbstractPage::getPageName() {
-    return pageName;
-}
+string AbstractPage::getPageName() const { return pageName; }
 
 void AbstractPage::display() {
 }
 
-bool AbstractPage::isSignedIn() {
-    return signedIn;
-}
+bool AbstractPage::isSignedIn() const { return signedIn; }
 
-void AbstractPage::setSignedIn(const bool val) {
-    signedIn = val;
-}
+void AbstractPage::setSignedIn(const bool val) { signedIn = val; }
