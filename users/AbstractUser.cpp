@@ -4,10 +4,6 @@
 
 #include "AbstractUser.h"
 
-string AbstractUser::getUserName() {
-    return username;
-}
+string AbstractUser::getUserName() const { return username; }
 
-string AbstractUser::getPassword() {
-    return password;
-}
+string AbstractUser::getPassword() const { return password; }

@@ -19,8 +19,8 @@ public:
     AbstractUser(const string& username, const string& password)
         : username(username), password(password) {}
 
-    virtual string getUserName() const { return username; }
-    virtual string getPassword() const { return password; }
+    virtual string getUserName() const;
+    virtual string getPassword() const;
 
     virtual void login() {}
 };
