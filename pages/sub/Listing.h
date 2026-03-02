@@ -17,7 +17,7 @@ private:
     double price;
     string desc;
 public:
-    Listing();
+    Listing(){}
     Listing(Type type, double price) : type(type), price(price) {
     }
     Listing(string name, double price, string desc, Type type) : name(name), price(price), desc(desc), type(type) {}
