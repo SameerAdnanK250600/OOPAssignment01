@@ -15,14 +15,13 @@ class AbstractPage {
 public:
     virtual ~AbstractPage() = default;
 
-    AbstractPage(string pageName) : pageName(pageName) {
-        signedIn = false;
-    }
-    string getPageName();
-    virtual void display();
-    virtual bool isSignedIn();
-    virtual void setSignedIn(bool val);
-};
+    explicit AbstractPage(const string& pageName)
+        : pageName(pageName), signedIn(false) {}
 
+    string getPageName() const { return pageName; }
+    virtual void display() = 0;
+    virtual bool isSignedIn() const { return signedIn; }
+    virtual void setSignedIn(bool val)  { signedIn = val; }
+};
 
 #endif //OOPASSIGNMENT01_ABSTRACTPAGE_H
