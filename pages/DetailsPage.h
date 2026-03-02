@@ -4,9 +4,17 @@
 
 #ifndef OOPASSIGNMENT01_DETAILSPAGE_H
 #define OOPASSIGNMENT01_DETAILSPAGE_H
+#include "AbstractPage.h"
+#include "sub/Listing.h"
 
 
-class DetailsPage {
+class DetailsPage : public AbstractPage {
+    Listing listing;
+public:
+    DetailsPage(string pageName, Listing listing) : AbstractPage(pageName) {
+        this->listing = listing;
+    }
+    void display() override;
 };
 
 
