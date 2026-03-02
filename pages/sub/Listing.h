@@ -20,6 +20,7 @@ public:
     Listing();
     Listing(Type type, double price) : type(type), price(price) {
     }
+    Listing(string name, double price, string desc, Type type) : name(name), price(price), desc(desc), type(type) {}
     Type getType() const;
     string getName() const;
     double getPrice() const;
