@@ -11,14 +11,18 @@ using namespace std;
 class AbstractUser {
     string username;
     string password;
+
 public:
     virtual ~AbstractUser() = default;
 
     AbstractUser() = default;
-    virtual void login() {}
-    virtual string getUserName();
-    virtual string getPassword();
-};
+    AbstractUser(const string& username, const string& password)
+        : username(username), password(password) {}
 
+    virtual string getUserName() const { return username; }
+    virtual string getPassword() const { return password; }
+
+    virtual void login() {}
+};
 
 #endif //OOPASSIGNMENT01_ABSTRACTUSER_H
