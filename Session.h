@@ -57,7 +57,8 @@ public:
     void browseListings();
     void viewListingDetails(int index) const;
     void postListing(const string& name, double price,
-                     const string& desc, Listing::Type type) const;
+                     const string& desc, Listing::Type type,
+                     AbstractVehicle* vehicleData = nullptr) const;
     void deleteListing(int index) const;
     void buyListing(int index) const;
     void checkout() const;

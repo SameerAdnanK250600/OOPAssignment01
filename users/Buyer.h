@@ -1,31 +1,28 @@
 //
 // Created by Sameer on 28/02/2026.
+// Refactored by Assistant on 18/04/2026.
 //
 
 #ifndef OOPASSIGNMENT01_BUYER_H
 #define OOPASSIGNMENT01_BUYER_H
 
-#include "AbstractUser.h"
-#include "../pages/sub/Listing.h"
+#include "Member.h"
+#include "Cart.h"
 
-class Buyer : public AbstractUser {
-    Listing* cart;
-    int cartCount;
-    int cartSize;
+class Buyer : public Member {
+    Cart cart;
 
-    void resizeCart();
 public:
     Buyer(const string& username, const string& password)
-        : AbstractUser(username, password), cartCount(0), cartSize(2) {
-        cart = new Listing[cartSize];
+        : Member(username, password) {}
+
+    void displayProfile() const override {
+        cout << "[Buyer Profile] Username: " << username << ", Balance: " << balance 
+             << ", Items in Cart: " << cart.getCount() << endl;
     }
 
-    ~Buyer() override { delete[] cart; }
-
     void addToCart(const Listing& listing);
-
     void viewCart() const;
-
     void checkout();
 };
 

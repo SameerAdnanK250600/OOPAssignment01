@@ -1,5 +1,11 @@
 #include <iostream>
 #include "Session.h"
+#include "vehicles/Sedan.h"
+#include "vehicles/SUV.h"
+#include "vehicles/Motorcycle.h"
+#include "vehicles/Scooter.h"
+#include "vehicles/CargoTruck.h"
+
 using namespace std;
 
 // Login credentials:
@@ -77,20 +83,44 @@ int main() {
             }
 
             case 4: {
-                string name, desc;
+                string name, desc, brand, model;
                 double price;
-                int typeChoice;
+                int typeChoice, vehicleChoice, year;
 
                 cout << "Name: ";                          getline(cin, name);
                 cout << "Price: ";                         cin >> price; cin.ignore();
                 cout << "Description: ";                   getline(cin, desc);
                 cout << "Type (1 = Vehicle, 2 = Part): ";  cin >> typeChoice; cin.ignore();
 
+                AbstractVehicle* vd = nullptr;
+                if (typeChoice == 1) {
+                    cout << "--- Vehicle Selection ---" << endl;
+                    cout << "1. Sedan" << endl;
+                    cout << "2. SUV" << endl;
+                    cout << "3. Motorcycle" << endl;
+                    cout << "4. Scooter" << endl;
+                    cout << "5. Cargo Truck" << endl;
+                    cout << "Enter choice: "; cin >> vehicleChoice; cin.ignore();
+                    
+                    cout << "Brand: "; getline(cin, brand);
+                    cout << "Model: "; getline(cin, model);
+                    cout << "Year: "; cin >> year; cin.ignore();
+
+                    switch (vehicleChoice) {
+                        case 1: vd = new Sedan(brand, model, year, 4, true); break;
+                        case 2: vd = new SUV(brand, model, year, 5, true); break;
+                        case 3: vd = new Motorcycle(brand, model, year, 600, "Twin-Spar"); break;
+                        case 4: vd = new Scooter(brand, model, year, 110, true); break;
+                        case 5: vd = new CargoTruck(brand, model, year, 5.0, "General"); break;
+                        default: vd = new Sedan(brand, model, year, 4, true); break;
+                    }
+                }
+
                 Listing::Type type = (typeChoice == 1)
                     ? Listing::Type::Vehicle
                     : Listing::Type::Part;
 
-                session.postListing(name, price, desc, type);
+                session.postListing(name, price, desc, type, vd);
                 break;
             }
 

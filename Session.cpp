@@ -1,8 +1,9 @@
-//
-// Created by Sameer on 28/02/2026.
-//
-
 #include "Session.h"
+#include "vehicles/Sedan.h"
+#include "vehicles/SUV.h"
+#include "vehicles/Motorcycle.h"
+#include "vehicles/Scooter.h"
+#include "vehicles/CargoTruck.h"
 
 void Session::resizePages() {
     pageSize *= 2;
@@ -26,11 +27,26 @@ AbstractPage* Session::findPage(const string& name) const {
 }
 
 void Session::addListings() {
-    listingsPage->addListing(Listing("Toyota Corolla 2020", 2800000, "Well maintained, single owner.", Listing::Type::Vehicle));
-    listingsPage->addListing(Listing("Honda Civic 2019",   2500000, "Excellent condition, low mileage.", Listing::Type::Vehicle));
-    listingsPage->addListing(Listing("Suzuki Mehran 2018", 900000,  "Budget pick, city driven only.", Listing::Type::Vehicle));
+    // Adding polymorphic vehicles to listings
+    listingsPage->addListing(Listing("Toyota Corolla Premium", 2800000, "Elegant sedan, silver color.", Listing::Type::Vehicle, 
+        new Sedan("Toyota", "Corolla", 2020, 4, true)));
+    
+    listingsPage->addListing(Listing("Honda Civic RS", 3500000, "Sporty feeling, red color.", Listing::Type::Vehicle, 
+        new Sedan("Honda", "Civic", 2022, 4, true)));
+
+    listingsPage->addListing(Listing("Toyota Fortuner", 8500000, "Powerful 4x4 for offroading.", Listing::Type::Vehicle, 
+        new SUV("Toyota", "Fortuner", 2021, 5, true)));
+
+    listingsPage->addListing(Listing("Heavy Duty Carrier", 4500000, "Commercial cargo truck.", Listing::Type::Vehicle, 
+        new CargoTruck("Isuzu", "N-Series", 2019, 5.0, "Furniture")));
+
+    listingsPage->addListing(Listing("Yamaha R6", 1200000, "Sports motorcycle, high performance.", Listing::Type::Vehicle, 
+        new Motorcycle("Yamaha", "R6", 2018, 600, "Twin-Spar")));
+
+    listingsPage->addListing(Listing("Honda Dio", 150000, "Fuel efficient scooter.", Listing::Type::Vehicle, 
+        new Scooter("Honda", "Dio", 2021, 110, true)));
+
     listingsPage->addListing(Listing("Alloy Wheels (Set)", 45000,   "17 inch, fits most sedans.", Listing::Type::Part));
-    listingsPage->addListing(Listing("Car Audio System",   18000,   "Pioneer 2-DIN with Bluetooth.", Listing::Type::Part));
 }
 
 void Session::navigateTo(const string& pageName) {
@@ -90,12 +106,13 @@ void Session::viewListingDetails(int index) const {
 }
 
 void Session::postListing(const string& name, double price,
-                            const string& desc, const Listing::Type type) const {
+                             const string& desc, const Listing::Type type,
+                             AbstractVehicle* vehicleData) const {
     if (!currentUser) {
         cout << "You must be logged in to post a listing." << endl;
         return;
     }
-    Listing listing(name, price, desc, type);
+    Listing listing(name, price, desc, type, vehicleData);
 
     if (auto* seller = dynamic_cast<Seller*>(currentUser)) {
         seller->postListing(listing);
