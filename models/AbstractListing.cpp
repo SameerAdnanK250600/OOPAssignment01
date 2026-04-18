@@ -1,5 +1,4 @@
 //
-// Created by Assistant on 18/04/2026.
 //
 
 #include "AbstractListing.h"

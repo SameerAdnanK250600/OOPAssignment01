@@ -1,5 +1,4 @@
 //
-// Created by Assistant on 18/04/2026.
 // OOP Concept: Inheritance - Sedan inherits from Car.
 //
 

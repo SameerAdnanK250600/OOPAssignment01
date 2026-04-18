@@ -1,5 +1,4 @@
 //
-// Created by Assistant on 18/04/2026.
 // OOP Concept: Abstraction - This is an abstract base class for all types of listings.
 // It defines the interface that all listings must follow.
 //
